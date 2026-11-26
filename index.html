@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://maideps.github.io/" />
   <meta property="og:title" content="Maidelín Prieto Soto · Agentic Engineer" />
   <meta property="og:description" content="AI drafts. Humans decide. AI / Full-Stack engineer building with AI coding agents, every change tested and recorded." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/maideps/ai-invoice-intake/main/docs/images/review.png" />
+  <meta property="og:image" content="https://maideps.github.io/images/ai-agentops-report.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%2389d185' stroke-width='5'/%3E%3Ccircle cx='32' cy='15' r='6' fill='%2389d185'/%3E%3C/svg%3E" />
@@ -420,6 +420,29 @@
       </div>
 
       <div class="projects">
+        <article class="proj reveal" data-repo="ai-agentops" data-branch="main">
+          <div>
+            <a class="proj-shot" href="images/ai-agentops-report.png" target="_blank" rel="noopener" aria-label="Open the ai-agentops screenshot full size">
+              <img src="images/ai-agentops-report.png" alt="ai-agentops replay demo: a cited report of the three largest quarterly sales declines, each finding tagged with the sales records and policy passages it cites" loading="lazy" width="2560" height="1600" />
+              <span class="tagline">Agentic platform · MCP</span>
+              <span class="zoom">Open full size ↗</span>
+            </a>
+            <div class="proj-meta"><span>F-01 · <b>ai-agentops</b></span><span>Nov 2026 –</span></div>
+          </div>
+          <div class="proj-body">
+            <div class="status"><span class="st shipped">Phase 2 done</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></div>
+            <h3><a href="https://github.com/maideps/ai-agentops">ai-agentops</a></h3>
+            <p>A security-first agentic platform: it analyzes sales data, retrieves permission-filtered evidence, writes cited reports and proposes follow-up actions that run only after human approval, exactly once. Row-level tenant isolation, a policy gateway on every tool call, an MCP server, crash-safe approvals and a model budget that fails closed. Mock-first: no paid model calls by default.</p>
+            <div class="evals">
+              <div class="eval"><div class="v" data-count="37" data-of="41">37/41</div><div class="k">live outcomes</div><div class="b">Gemini Flash-Lite, free tier</div></div>
+              <div class="eval"><div class="v" data-count="50" data-of="50">50/50</div><div class="k">enforcement cases</div><div class="b">policy, access, injection</div></div>
+            </div>
+            <ul class="gates" aria-label="CI gates"><li><span>lint · types · tests</span></li><li><span>integration (PostgreSQL + pgvector)</span></li><li><span>replay UI end-to-end</span></li><li><span>architecture rules</span></li></ul>
+            <p class="stack">FastAPI · LangGraph · MCP · LiteLLM · PostgreSQL + pgvector · OpenTelemetry · Next.js</p>
+            <a class="more" href="https://github.com/maideps/ai-agentops">View repository →</a>
+          </div>
+        </article>
+
         <article class="proj reveal" data-repo="ai-issue-triage" data-branch="main">
           <div>
             <a class="proj-shot" href="https://raw.githubusercontent.com/maideps/ai-issue-triage/main/docs/images/review.png" target="_blank" rel="noopener" aria-label="Open the ai-issue-triage screenshot full size">
@@ -427,7 +450,7 @@
               <span class="tagline">AI agent · RAG</span>
               <span class="zoom">Open full size ↗</span>
             </a>
-            <div class="proj-meta"><span>F-01 · <b>ai-issue-triage</b></span><span>Oct 2026 –</span></div>
+            <div class="proj-meta"><span>F-02 · <b>ai-issue-triage</b></span><span>Oct 2026 –</span></div>
           </div>
           <div class="proj-body">
             <div class="status"><span class="st shipped">Shipped</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></div>
@@ -450,7 +473,7 @@
               <span class="tagline">Human-in-the-loop</span>
               <span class="zoom">Open full size ↗</span>
             </a>
-            <div class="proj-meta"><span>F-02 · <b>ai-invoice-intake</b></span><span>Oct 2026 –</span></div>
+            <div class="proj-meta"><span>F-03 · <b>ai-invoice-intake</b></span><span>Oct 2026 –</span></div>
           </div>
           <div class="proj-body">
             <div class="status"><span class="st shipped">v1.0.0</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></div>
@@ -466,31 +489,31 @@
       <p class="minor-title reveal">More from features.json</p>
       <div class="minor">
         <a class="row reveal" href="https://github.com/maideps/studio-booking-saas" data-repo="studio-booking-saas" data-branch="main">
-          <span class="id">F-03</span>
+          <span class="id">F-04</span>
           <h3>studio-booking-saas</h3>
           <p>Multi-tenant booking and membership SaaS. Tenant isolation, race-free bookings and exactly-once Stripe webhooks, proven by tests on a real PostgreSQL.<span class="gl">verify project · verify architecture</span></p>
           <span class="status"><span class="st prog">In progress</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
         </a>
         <a class="row reveal" href="https://github.com/maideps/ai-harness-framework" data-repo="ai-harness-framework" data-branch="master">
-          <span class="id">F-04</span>
+          <span class="id">F-05</span>
           <h3>ai-harness-framework</h3>
           <p>The harness behind every project here: feature list, one task at a time, layered verification gates, sprint contracts and session handoffs. Tested on Node, Python, Go and Rust projects.<span class="gl">full harness check · adoption matrix · eval graders · windows runner</span></p>
           <span class="status"><span class="st shipped">v0.5.0</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
         </a>
         <a class="row reveal" href="https://github.com/maideps/ai-codebase-auditor" data-repo="ai-codebase-auditor" data-branch="main">
-          <span class="id">F-05</span>
+          <span class="id">F-06</span>
           <h3>ai-codebase-auditor</h3>
           <p>Decides whether AI coding agents can safely work in a codebase, legacy systems first. Calibrated on five real repositories, including Redmine, phpBB and Struts.<span class="gl">verify project · verify architecture · GitHub Action e2e</span></p>
           <span class="status"><span class="st shipped">Working</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
         </a>
         <a class="row reveal" href="https://github.com/maideps/ai-app-chassis" data-repo="ai-app-chassis" data-branch="main">
-          <span class="id">F-06</span>
+          <span class="id">F-07</span>
           <h3>ai-app-chassis</h3>
           <p>The base I build LLM apps on: provider port with a fake model, per-step routing, cost ledger, versioned prompts, guardrails and an eval gate.<span class="gl">verify project · verify architecture</span></p>
           <span class="status"><span class="st prog">Early</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
         </a>
         <a class="row reveal" href="https://github.com/maideps/orders-nl2sql-api" data-repo="orders-nl2sql-api" data-branch="main">
-          <span class="id">F-07</span>
+          <span class="id">F-08</span>
           <h3>orders-nl2sql-api</h3>
           <p>An orders data pipeline and a FastAPI endpoint that answers natural-language questions with validated SQL.<span class="gl">checks</span></p>
           <span class="status"><span class="st shipped">Working</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
@@ -698,12 +721,12 @@
         var el = en.target, target = parseFloat(el.dataset.count), t0 = performance.now(), dur = 1200;
         (function step(t) {
           var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-          el.textContent = (target * e).toFixed(3);
+          el.textContent = el.dataset.of ? Math.round(target * e) + "/" + el.dataset.of : (target * e).toFixed(3);
           if (p < 1) requestAnimationFrame(step);
         })(t0);
       });
     }, { threshold: 0.6 });
-    counters.forEach(function (el) { el.textContent = "0.000"; co.observe(el); });
+    counters.forEach(function (el) { el.textContent = el.dataset.of ? "0/" + el.dataset.of : "0.000"; co.observe(el); });
   }
 
   /* ---- Pipeline lights up step by step when visible ---- */
@@ -752,7 +775,7 @@
     var LOOP = 7000, feature = 1, t0 = performance.now(), lastFeature = 1;
     (function frame(t) {
       var el = t - t0, cycle = Math.floor(el / LOOP), frac = (el % LOOP) / LOOP;
-      feature = (cycle % 7) + 1;
+      feature = (cycle % 8) + 1;
       if (feature !== lastFeature) { lastFeature = feature; }
       countEl.textContent = "F-0" + feature;
       var p = pt(frac); pulse.setAttribute("cx", p[0]); pulse.setAttribute("cy", p[1]);
