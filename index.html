@@ -11,46 +11,52 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maideps.github.io/" />
   <meta property="og:title" content="Maidelín Prieto Soto · Agentic Engineer" />
-  <meta property="og:description" content="AI / Full-Stack engineer. I build software with AI coding agents, and AI agents that keep a human in the loop." />
+  <meta property="og:description" content="AI drafts. Humans decide. AI / Full-Stack engineer building with AI coding agents, every change tested and recorded." />
   <meta property="og:image" content="https://raw.githubusercontent.com/maideps/ai-invoice-intake/main/docs/images/review.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0e0d'/%3E%3Ctext x='12' y='42' font-family='monospace' font-size='30' font-weight='700' fill='%2389d185'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%2389d185' stroke-width='5'/%3E%3Ccircle cx='32' cy='15' r='6' fill='%2389d185'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700;112..125,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0c0e0d;
-      --panel: #121513;
-      --panel-2: #171b18;
-      --ink: #dfe4dc;
-      --dim: #8d968b;
-      --faint: #5b6459;
-      --rule: #232823;
+      --bg: #0b0d0c;
+      --panel: #111412;
+      --panel-2: #161a17;
+      --ink: #e4e8e1;
+      --dim: #8f988d;
+      --faint: #59625a;
+      --rule: #212622;
+      --grid: rgba(228, 232, 225, .045);
       --pass: #89d185;
-      --pass-bg: rgba(137, 209, 133, .1);
+      --pass-bg: rgba(137, 209, 133, .11);
+      --pass-glow: rgba(137, 209, 133, .35);
       --wip: #e5b45a;
-      --wip-bg: rgba(229, 180, 90, .1);
+      --wip-bg: rgba(229, 180, 90, .11);
       --link: #9cc9ff;
       --sel: rgba(137, 209, 133, .25);
+      --display: "Archivo", "Arial Black", Impact, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
       --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --hud-h: 40px;
       color-scheme: dark;
     }
     :root[data-theme="light"] {
-      --bg: #f3f2ec; --panel: #fbfaf6; --panel-2: #efeee6; --ink: #1a1d1a; --dim: #5d655b;
-      --faint: #9aa197; --rule: #dcdad0; --pass: #2f7a33; --pass-bg: rgba(47, 122, 51, .09);
-      --wip: #9a6500; --wip-bg: rgba(154, 101, 0, .09); --link: #1f5fae; --sel: rgba(47, 122, 51, .18);
+      --bg: #f2f1eb; --panel: #faf9f5; --panel-2: #ecebe3; --ink: #161916; --dim: #59615a;
+      --faint: #979e95; --rule: #d9d7cd; --grid: rgba(22, 25, 22, .055); --pass: #2b7a31;
+      --pass-bg: rgba(43, 122, 49, .09); --pass-glow: rgba(43, 122, 49, .25); --wip: #965f00;
+      --wip-bg: rgba(150, 95, 0, .09); --link: #1d5cab; --sel: rgba(43, 122, 49, .18);
       color-scheme: light;
     }
     @media (prefers-color-scheme: light) {
       :root:not([data-theme="dark"]) {
-        --bg: #f3f2ec; --panel: #fbfaf6; --panel-2: #efeee6; --ink: #1a1d1a; --dim: #5d655b;
-        --faint: #9aa197; --rule: #dcdad0; --pass: #2f7a33; --pass-bg: rgba(47, 122, 51, .09);
-        --wip: #9a6500; --wip-bg: rgba(154, 101, 0, .09); --link: #1f5fae; --sel: rgba(47, 122, 51, .18);
+        --bg: #f2f1eb; --panel: #faf9f5; --panel-2: #ecebe3; --ink: #161916; --dim: #59615a;
+        --faint: #979e95; --rule: #d9d7cd; --grid: rgba(22, 25, 22, .055); --pass: #2b7a31;
+        --pass-bg: rgba(43, 122, 49, .09); --pass-glow: rgba(43, 122, 49, .25); --wip: #965f00;
+        --wip-bg: rgba(150, 95, 0, .09); --link: #1d5cab; --sel: rgba(43, 122, 49, .18);
         color-scheme: light;
       }
     }
@@ -60,578 +66,743 @@
     body {
       margin: 0; background: var(--bg); color: var(--ink);
       font: 400 16.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+      padding-bottom: var(--hud-h);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 96px 96px;
+      background-position: center top;
     }
     ::selection { background: var(--sel); }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--pass); outline-offset: 3px; border-radius: 2px; }
     img { max-width: 100%; display: block; }
-    .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
-    .mono { font-family: var(--mono); }
-    .dim { color: var(--dim); }
-    .faint { color: var(--faint); }
+    .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
     .pass { color: var(--pass); }
-    .wip { color: var(--wip); }
+    .faint { color: var(--faint); }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--pass); color: var(--bg); padding: 8px 12px; font: 500 14px var(--mono); z-index: 100; }
+    .skip:focus { left: 8px; }
 
-    /* Top bar */
+    /* ---------- Top bar ---------- */
     .bar {
-      position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule);
-      font: 400 13px/1 var(--mono);
+      position: fixed; inset: 0 0 auto 0; z-index: 20; height: 52px;
+      background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule); font: 500 12.5px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
     }
-    .bar .wrap { display: flex; align-items: center; gap: 20px; height: 48px; }
-    .bar .path { color: var(--ink); white-space: nowrap; }
-    .bar .path b { font-weight: 600; }
-    .bar nav { display: flex; gap: 18px; margin-left: auto; }
-    .bar nav a { color: var(--dim); }
-    .bar nav a:hover { color: var(--ink); text-decoration: none; }
-    .theme {
-      font: inherit; color: var(--dim); background: none; border: 1px solid var(--rule);
-      border-radius: 4px; padding: 6px 9px; cursor: pointer;
-    }
-    .theme:hover { color: var(--ink); border-color: var(--faint); }
-    @media (max-width: 820px) { .bar nav { display: none; } .bar .theme { margin-left: auto; } }
+    .bar .wrap { display: flex; align-items: center; height: 100%; gap: 24px; }
+    .logo { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+    .logo:hover { text-decoration: none; }
+    .logo span { color: var(--pass); }
+    .bar nav { display: flex; gap: 26px; margin-left: auto; }
+    .bar nav a, .theme { color: var(--dim); }
+    .bar nav a:hover, .theme:hover { color: var(--ink); text-decoration: none; }
+    .bar kbd { font: inherit; color: var(--faint); }
+    .bar nav a:hover kbd { color: var(--pass); }
+    .theme { font: inherit; letter-spacing: inherit; text-transform: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    @media (max-width: 820px) { .bar nav { display: none; } .theme { margin-left: auto; } }
 
-    /* Session header */
-    .session { padding: 72px 0 64px; }
-    .prompt { font: 400 14px/1.6 var(--mono); color: var(--dim); margin: 0 0 28px; }
-    .prompt .sig { color: var(--pass); }
-    .cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--pass); vertical-align: -3px; margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    h1 {
-      font: 600 clamp(38px, 6.6vw, 72px)/1.05 var(--mono); letter-spacing: -.035em; margin: 0 0 26px;
+    /* ---------- HUD bottom bar ---------- */
+    .hud {
+      position: fixed; inset: auto 0 0 0; z-index: 20; height: var(--hud-h);
+      background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--rule); font: 500 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--dim);
     }
-    .claim { font: 400 clamp(19px, 2.3vw, 23px)/1.5 var(--sans); max-width: 36em; margin: 0 0 40px; color: var(--ink); }
-    .claim em { font-style: normal; color: var(--pass); }
-    .kv {
-      display: grid; grid-template-columns: max-content 1fr; gap: 6px 28px; margin: 0 0 40px;
-      font: 400 14px/1.6 var(--mono); max-width: 640px;
-      border-left: 2px solid var(--rule); padding-left: 20px;
-    }
-    .kv dt { color: var(--faint); }
-    .kv dd { margin: 0; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; font: 500 14px/1 var(--mono); }
-    .act {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--rule);
-      border-radius: 4px; color: var(--ink); background: var(--panel);
-    }
-    .act:hover { border-color: var(--faint); text-decoration: none; }
-    .act.go { background: var(--pass); border-color: var(--pass); color: var(--bg); }
-    .act.go:hover { filter: brightness(1.08); }
+    .hud .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 100%; gap: 16px; }
+    .hud .c { justify-self: center; display: flex; align-items: center; gap: 8px; color: var(--ink); white-space: nowrap; }
+    .hud .r { justify-self: end; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); box-shadow: 0 0 0 0 transparent; }
+    .dot.ok { background: var(--pass); box-shadow: 0 0 10px var(--pass-glow); animation: pulse 2.4s ease-in-out infinite; }
+    .dot.bad { background: #e5534b; }
+    @keyframes pulse { 50% { box-shadow: 0 0 2px transparent; opacity: .7; } }
+    @media (max-width: 640px) { .hud .l, .hud .r { display: none; } .hud .wrap { grid-template-columns: 1fr; } }
 
-    /* Sections as files */
-    .file { border-top: 1px solid var(--rule); padding: 64px 0; }
-    .file-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 32px; }
-    .file-name { font: 500 13px/1 var(--mono); color: var(--bg); background: var(--ink); padding: 5px 8px; border-radius: 3px; }
-    h2 { font: 600 clamp(24px, 3.2vw, 32px)/1.2 var(--sans); letter-spacing: -.015em; margin: 0; flex-basis: 100%; margin-top: 14px; }
-    .file-sub { color: var(--dim); margin: 6px 0 0; max-width: 44em; flex-basis: 100%; }
-
-    /* README */
-    .readme { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
-    .readme p { margin: 0 0 16px; }
-    .readme strong { font-weight: 600; }
-    .status-box { border: 1px solid var(--rule); background: var(--panel); border-radius: 6px; font: 400 14px/1.6 var(--mono); }
-    .status-box header { padding: 10px 16px; border-bottom: 1px solid var(--rule); color: var(--faint); }
-    .status-box ul { list-style: none; margin: 0; padding: 14px 16px; display: grid; gap: 12px; }
-    .status-box li { display: grid; grid-template-columns: 18px 1fr; }
-    .status-box li span:first-child { color: var(--pass); }
-    @media (max-width: 820px) { .readme { grid-template-columns: 1fr; gap: 28px; } }
-
-    /* Feature list */
-    .features { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--panel); }
-    .features-head, .feat-row {
-      display: grid; grid-template-columns: 64px minmax(0, 1fr) 150px; gap: 0 20px; padding: 0 20px;
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: calc(100svh - var(--hud-h)); padding: 104px 0 56px; position: relative;
+      display: flex; flex-direction: column;
     }
-    .features-head { font: 400 12px/1 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); background: var(--panel-2); }
-    .feat { border-bottom: 1px solid var(--rule); }
-    .feat:last-child { border-bottom: 0; }
-    .feat-row { padding-top: 22px; padding-bottom: 22px; }
-    .fid { font: 500 14px/1.7 var(--mono); color: var(--faint); }
-    .fname { font: 600 18px/1.4 var(--mono); margin: 0 0 6px; letter-spacing: -.01em; }
-    .fname a { color: var(--ink); }
-    .fdesc { margin: 0 0 14px; color: var(--dim); max-width: 46em; }
-    .fstatus { font: 500 13px/1.7 var(--mono); text-align: right; white-space: nowrap; }
-    .fstatus .st { display: inline-block; padding: 2px 8px; border-radius: 3px; }
+    .hero .wrap { flex: 1; display: flex; flex-direction: column; }
+    .hero-top { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 24px; font: 400 13.5px/1.6 var(--mono); color: var(--dim); }
+    .hero-top b { color: var(--ink); font-weight: 500; }
+    .hero-top .name { font: 600 15px/1.4 var(--mono); color: var(--ink); }
+    .hero-mid { flex: 1; display: grid; place-items: center; min-height: 220px; position: relative; padding: 12px 0; }
+    #loop { width: auto; height: min(34vh, 340px, 72vw); min-height: 200px; overflow: visible; }
+    .hero h1 {
+      font-family: var(--display); font-weight: 800; font-stretch: 125%;
+      font-size: clamp(36px, 7.2vw, 108px); line-height: .92; letter-spacing: -.02em; text-transform: uppercase;
+      margin: 0;
+    }
+    .hero h1 .alt { color: var(--pass); }
+    .hero-foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+    .hero-foot p { margin: 0; max-width: 34em; color: var(--dim); font-size: 17px; }
+    .hero-foot p strong { color: var(--ink); font-weight: 500; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+    .act { padding: 14px 18px; border: 1px solid var(--rule); color: var(--ink); background: var(--panel); border-radius: 2px; transition: border-color .2s, transform .2s; }
+    .act:hover { text-decoration: none; border-color: var(--faint); transform: translateY(-1px); }
+    .act.go { background: var(--pass); color: var(--bg); border-color: var(--pass); }
+    .cross { position: absolute; width: 13px; height: 13px; color: var(--faint); pointer-events: none; }
+    .cross::before, .cross::after { content: ""; position: absolute; background: currentColor; }
+    .cross::before { left: 6px; top: 0; width: 1px; height: 13px; }
+    .cross::after { top: 6px; left: 0; height: 1px; width: 13px; }
+    @media (max-width: 860px) {
+      .hero-top { grid-template-columns: 1fr; gap: 8px; }
+      .hero-top .hide-sm { display: none; }
+      .hero-mid { min-height: 240px; }
+    }
+
+    /* loop svg */
+    .loop-ring { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+    .loop-trail { fill: none; stroke: var(--pass); stroke-width: 2.5; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--pass-glow)); }
+    .gate circle { fill: var(--bg); stroke: var(--faint); stroke-width: 1.5; transition: stroke .3s, fill .3s; }
+    .gate text { font: 500 12px var(--mono); fill: var(--dim); text-transform: uppercase; letter-spacing: .06em; transition: fill .3s; }
+    .gate .tick { font: 600 13px var(--mono); fill: var(--bg); opacity: 0; transition: opacity .3s; }
+    .gate.on circle { stroke: var(--pass); fill: var(--pass); }
+    .gate.on text.lbl { fill: var(--ink); }
+    .gate.on .tick { opacity: 1; }
+    .pulse-dot { fill: var(--pass); filter: drop-shadow(0 0 8px var(--pass)); }
+    .loop-center { font: 500 11px var(--mono); fill: var(--faint); letter-spacing: .1em; text-transform: uppercase; }
+    .loop-center-big { font: 600 22px var(--mono); fill: var(--ink); }
+
+    /* ---------- Sections ---------- */
+    .sec { padding: 112px 0; border-top: 1px solid var(--rule); position: relative; }
+    .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 24px; margin-bottom: 56px; align-items: start; }
+    .label { font: 500 12.5px/1.5 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; padding-top: 10px; }
+    .label b { color: var(--pass); font-weight: 500; }
+    h2 {
+      font-family: var(--display); font-weight: 800; font-stretch: 118%; text-transform: uppercase;
+      font-size: clamp(32px, 5.2vw, 64px); line-height: .95; letter-spacing: -.015em; margin: 0;
+    }
+    .sec-sub { color: var(--dim); margin: 18px 0 0; max-width: 44em; }
+    @media (max-width: 860px) { .sec-head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 36px; } .label { padding: 0; } .sec { padding: 80px 0; } }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+    .about-lead { font: 400 clamp(22px, 2.8vw, 32px)/1.35 var(--sans); letter-spacing: -.01em; margin: 0 0 28px; max-width: 26em; }
+    .about-lead mark { background: none; color: var(--pass); }
+    .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; color: var(--dim); }
+    .about-cols p { margin: 0; }
+    .about-cols strong { color: var(--ink); font-weight: 500; }
+    .now { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); background: var(--panel); }
+    .now div { padding: 18px 20px; border-right: 1px solid var(--rule); font-size: 15px; }
+    .now div:last-child { border-right: 0; }
+    .now .k { display: block; font: 500 11.5px/1 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+    @media (max-width: 860px) {
+      .about { grid-template-columns: 1fr; }
+      .about-cols { grid-template-columns: 1fr; gap: 16px; }
+      .now { grid-template-columns: 1fr; }
+      .now div { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .now div:last-child { border-bottom: 0; }
+    }
+
+    /* Big project cards */
+    .projects { display: grid; gap: 96px; }
+    .proj { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    .proj:nth-child(even) > div:first-child { order: 2; }
+    .proj-shot { position: relative; display: block; border: 1px solid var(--rule); background: var(--panel-2); overflow: hidden; }
+    .proj-shot:hover { text-decoration: none; }
+    .proj-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .proj-shot:hover img { transform: scale(1.025); }
+    .proj-shot .tagline {
+      position: absolute; top: 0; right: 0; font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+      background: var(--pass); color: var(--bg); padding: 7px 10px;
+    }
+    .proj-shot .zoom { position: absolute; bottom: 10px; right: 12px; font: 500 11.5px/1 var(--mono); color: #fff; background: rgba(0,0,0,.6); padding: 6px 8px; opacity: 0; transition: opacity .2s; }
+    .proj-shot:hover .zoom, .proj-shot:focus-visible .zoom { opacity: 1; }
+    .proj-meta { display: flex; justify-content: space-between; font: 500 12.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--faint); padding: 14px 0 0; }
+    .proj-meta b { color: var(--ink); font-weight: 500; }
+    .proj-body h3 { font: 600 clamp(24px, 2.6vw, 30px)/1.15 var(--mono); letter-spacing: -.02em; margin: 0 0 14px; }
+    .proj-body h3 a { color: var(--ink); }
+    .proj-body > p { margin: 0 0 22px; color: var(--dim); }
+    .status { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 18px; flex-wrap: wrap; }
+    .st { padding: 5px 8px; border-radius: 2px; }
     .st.shipped { color: var(--pass); background: var(--pass-bg); }
     .st.prog { color: var(--wip); background: var(--wip-bg); }
-    .ci { display: block; margin-top: 8px; font-size: 12px; color: var(--faint); }
-    .ci.ok::before { content: "● "; color: var(--pass); }
-    .ci.bad::before { content: "● "; color: #e5534b; }
-    .gates { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 13px/1.6 var(--mono); margin: 0 0 12px; padding: 0; list-style: none; }
-    .gates li::before { content: "✓ "; color: var(--pass); font-weight: 600; }
-    .stack { font: 400 13px/1.6 var(--mono); color: var(--faint); margin: 0; }
-    .stack::before { content: "stack  "; color: var(--faint); opacity: .7; }
+    .ci { color: var(--faint); display: inline-flex; align-items: center; gap: 6px; }
+    .ci a { color: inherit; }
+    .ci .dot { width: 6px; height: 6px; animation: none; }
 
-    .evals { font: 400 14px/1.6 var(--mono); border-collapse: collapse; margin: 4px 0 16px; }
-    .evals td { padding: 3px 24px 3px 0; white-space: nowrap; }
-    .evals td:nth-child(2) { color: var(--pass); font-weight: 600; font-size: 17px; }
-    .evals td:nth-child(3) { color: var(--faint); }
+    .evals { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 22px; }
+    .eval { background: var(--panel); padding: 16px 18px; }
+    .eval .v { font: 600 clamp(32px, 3.6vw, 44px)/1 var(--mono); color: var(--pass); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .eval .k { font: 500 12.5px/1.4 var(--mono); color: var(--ink); margin-top: 10px; }
+    .eval .b { font: 400 12.5px/1.4 var(--mono); color: var(--faint); margin-top: 4px; }
 
-    .artifact { display: block; margin: 4px 0 18px; max-width: 620px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--panel-2); }
-    .artifact:hover { border-color: var(--faint); text-decoration: none; }
-    .artifact .cap { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; font: 400 12px/1.4 var(--mono); color: var(--faint); border-bottom: 1px solid var(--rule); }
-    .artifact img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
-
-    @media (max-width: 720px) {
-      .features-head { display: none; }
-      .feat-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 16px; }
-      .fid { order: -2; }
-      .fstatus { order: -1; text-align: left; }
-      .ci { display: inline; margin: 0 0 0 10px; }
-      .evals, .evals tbody { display: block; }
-      .evals tr { display: grid; grid-template-columns: 1fr auto; padding: 6px 0; border-bottom: 1px dashed var(--rule); }
-      .evals td { padding: 0; white-space: normal; }
-      .evals td:nth-child(3) { grid-column: 1 / -1; font-size: 12.5px; }
-    }
-
-    /* Harness pipeline */
-    .pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
-    .pipeline li { padding: 22px 20px; border-right: 1px solid var(--rule); background: var(--panel); position: relative; }
-    .pipeline li:last-child { border-right: 0; }
-    .pipeline .step { font: 500 12px/1 var(--mono); color: var(--faint); display: flex; justify-content: space-between; margin-bottom: 16px; }
-    .pipeline .step b { color: var(--pass); font-weight: 500; }
-    .pipeline h3 { font: 600 16px/1.3 var(--mono); margin: 0 0 8px; }
-    .pipeline p { margin: 0; color: var(--dim); font-size: 14.5px; line-height: 1.55; }
+    .gates { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--rule); }
+    .gates li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font: 400 13px/1.4 var(--mono); }
+    .gates li::after { content: "pass"; color: var(--pass); text-transform: uppercase; font-size: 11.5px; letter-spacing: .06em; }
+    .gates li::before { content: "✓"; color: var(--pass); margin-right: 10px; font-weight: 600; }
+    .gates li span { flex: 1; }
+    .stack { font: 400 13px/1.7 var(--mono); color: var(--faint); margin: 0 0 18px; }
+    .more { font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
     @media (max-width: 900px) {
-      .pipeline { grid-template-columns: 1fr; }
-      .pipeline li { border-right: 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 110px 1fr; gap: 0 16px; }
-      .pipeline li:last-child { border-bottom: 0; }
-      .pipeline .step { margin: 3px 0 0; flex-direction: column; gap: 6px; }
-      .pipeline li > div { grid-column: 2; }
+      .projects { gap: 72px; }
+      .proj { grid-template-columns: 1fr; gap: 24px; }
+      .proj:nth-child(even) > div:first-child { order: 0; }
     }
-    .log-note { margin-top: 24px; font: 400 14px/1.7 var(--mono); color: var(--dim); border-left: 2px solid var(--pass); padding: 2px 0 2px 16px; max-width: 760px; }
 
-    /* Decisions log */
-    .decisions { display: grid; gap: 0; }
-    .dec { display: grid; grid-template-columns: 80px 150px minmax(0, 1fr); gap: 0 20px; padding: 22px 0; border-bottom: 1px dashed var(--rule); }
-    .dec:first-child { padding-top: 0; }
-    .did { font: 500 14px/1.6 var(--mono); color: var(--faint); }
-    .dwhen { font: 400 14px/1.6 var(--mono); color: var(--dim); }
-    .dec h3 { font: 600 17px/1.4 var(--sans); margin: 0; }
-    .dec .org { color: var(--dim); font-size: 15px; margin: 0 0 10px; }
-    .dec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .dec li { display: grid; grid-template-columns: 170px 1fr; gap: 16px; font-size: 15px; }
-    .dec li b { font: 500 14px/1.65 var(--mono); }
-    .dec li span { color: var(--dim); }
-    .dec .now-tag { font: 500 12px/1 var(--mono); color: var(--pass); background: var(--pass-bg); padding: 3px 6px; border-radius: 3px; margin-left: 8px; vertical-align: 2px; }
-    @media (max-width: 760px) {
-      .dec { grid-template-columns: 1fr; gap: 2px; }
-      .dec > div:first-child { display: flex; gap: 14px; }
-      .dec li { grid-template-columns: 1fr; gap: 0; }
+    /* Smaller projects */
+    .minor-title { font: 500 12.5px/1 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin: 112px 0 20px; }
+    .minor { border-top: 1px solid var(--rule); }
+    .row {
+      display: grid; grid-template-columns: 70px minmax(0, 1.1fr) minmax(0, 1.6fr) 170px; gap: 24px; align-items: baseline;
+      padding: 26px 0; border-bottom: 1px solid var(--rule); color: var(--ink); position: relative;
+    }
+    .row:hover { text-decoration: none; background: linear-gradient(90deg, var(--pass-bg), transparent 70%); }
+    .row .id { font: 500 13px var(--mono); color: var(--faint); padding-left: 6px; }
+    .row h3 { font: 600 19px/1.3 var(--mono); margin: 0; letter-spacing: -.01em; }
+    .row:hover h3 { color: var(--pass); }
+    .row p { margin: 0; color: var(--dim); font-size: 15px; }
+    .row .gl { display: block; margin-top: 8px; font: 400 12.5px/1.5 var(--mono); color: var(--faint); }
+    .row .gl::before { content: "✓ "; color: var(--pass); }
+    .row .status { justify-content: flex-end; margin: 0; }
+    @media (max-width: 900px) {
+      .row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
+      .row .id { padding: 0; }
+      .row .status { justify-content: flex-start; order: -1; }
+    }
+
+    /* Harness */
+    .pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--ink); }
+    .pipeline li { padding: 24px 22px 0 0; position: relative; }
+    .pipeline .n { font: 600 clamp(40px, 4.4vw, 60px)/1 var(--display); font-stretch: 125%; color: var(--faint); display: block; margin-bottom: 22px; transition: color .4s; }
+    .pipeline li.lit .n { color: var(--pass); }
+    .pipeline h3 { font: 600 15px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+    .pipeline p { margin: 0; color: var(--dim); font-size: 15px; line-height: 1.55; }
+    .log-note { margin: 56px 0 0; padding: 20px 24px; border: 1px solid var(--rule); background: var(--panel); font: 400 14px/1.7 var(--mono); color: var(--dim); max-width: 860px; }
+    .log-note b { color: var(--pass); font-weight: 500; }
+    @media (max-width: 900px) {
+      .pipeline { grid-template-columns: 1fr; border-top: 0; }
+      .pipeline li { display: grid; grid-template-columns: 80px 1fr; gap: 0 16px; padding: 20px 0; border-top: 1px solid var(--rule); }
+      .pipeline .n { margin: 0; grid-row: span 2; font-size: 40px; }
+    }
+
+    /* Decisions */
+    .decisions { border-top: 1px solid var(--ink); }
+    .dec { display: grid; grid-template-columns: 70px 150px minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--rule); }
+    .did { font: 500 13px/1.7 var(--mono); color: var(--faint); }
+    .dwhen { font: 500 13px/1.7 var(--mono); color: var(--dim); text-transform: uppercase; }
+    .dec h3 { font: 600 19px/1.3 var(--sans); margin: 0 0 4px; letter-spacing: -.01em; }
+    .dec .org { color: var(--dim); font-size: 15px; margin: 0; }
+    .now-tag { display: inline-block; font: 500 11px/1 var(--mono); color: var(--pass); background: var(--pass-bg); padding: 4px 6px; text-transform: uppercase; letter-spacing: .05em; margin-top: 10px; }
+    .dec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .dec li b { display: block; font: 500 13.5px/1.5 var(--mono); }
+    .dec li span { color: var(--dim); font-size: 15px; }
+    @media (max-width: 900px) {
+      .dec { grid-template-columns: 1fr; gap: 6px; }
+      .dec .did, .dec .dwhen { display: inline; }
+      .dec ul { margin-top: 12px; }
     }
 
     /* Toolchain */
-    .deps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 40px; font: 400 14px/1.6 var(--mono); }
-    .deps div { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-    .deps dt { color: var(--faint); }
+    .deps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; border-top: 1px solid var(--ink); }
+    .deps div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); font: 400 14px/1.6 var(--mono); }
+    .deps dt { color: var(--faint); text-transform: uppercase; font-size: 12.5px; letter-spacing: .05em; padding-top: 2px; }
     .deps dd { margin: 0; }
-    .edu { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .edu div { border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; background: var(--panel); }
-    .edu .k { font: 400 12px/1 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
-    .edu h3 { font: 600 16px/1.4 var(--sans); margin: 10px 0 2px; }
-    .edu p { margin: 0; color: var(--dim); font-size: 14.5px; }
+    @media (max-width: 760px) { .deps { grid-template-columns: 1fr; } .deps div { grid-template-columns: 1fr; gap: 4px; } }
 
-    /* Handoff */
-    .handoff { padding: 88px 0 96px; }
-    .handoff .big { font: 600 clamp(30px, 5vw, 54px)/1.1 var(--mono); letter-spacing: -.03em; margin: 18px 0 18px; }
-    .handoff p { color: var(--dim); max-width: 36em; margin: 0 0 32px; }
-    .handoff .email { font: 500 clamp(17px, 2.4vw, 22px)/1.3 var(--mono); color: var(--pass); word-break: break-all; }
+    /* Contact */
+    .contact { padding: 140px 0 120px; text-align: left; }
+    .contact h2 { font-size: clamp(48px, 10vw, 140px); line-height: .88; }
+    .contact h2 span { color: var(--pass); }
+    .contact-row { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 24px; margin-top: 48px; }
+    .contact p { margin: 0; color: var(--dim); max-width: 32em; }
+    .email { font: 600 clamp(18px, 2.6vw, 28px)/1.2 var(--mono); color: var(--pass); border-bottom: 2px solid currentColor; padding-bottom: 4px; word-break: break-all; }
+    .email:hover { text-decoration: none; opacity: .85; }
 
-    footer { border-top: 1px solid var(--rule); padding: 22px 0; font: 400 13px/1.6 var(--mono); color: var(--faint); }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    footer { border-top: 1px solid var(--rule); padding: 22px 0; font: 500 12px/1.6 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .05em; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
+
+    /* Reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .hero h1 .ln { display: block; overflow: hidden; }
+    .js .hero h1 .ln > span { display: block; transform: translateY(105%); transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+    .js.ready .hero h1 .ln > span { transform: none; }
+    .js.ready .hero h1 .ln:nth-child(2) > span { transition-delay: .1s; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .cursor { animation: none; }
+      .js .reveal, .js .hero h1 .ln > span { opacity: 1; transform: none; transition: none; }
+      .dot.ok { animation: none; }
+      .proj-shot img, .act { transition: none; }
     }
   </style>
   <script>
+    document.documentElement.classList.add("js");
     (function () {
       try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
     })();
   </script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 
-<div class="bar">
+<header class="bar">
   <div class="wrap">
-    <a class="path" href="#top" style="color:inherit;text-decoration:none">~/<b>maideps</b></a>
+    <a class="logo" href="#top">maideps<span>_</span></a>
     <nav aria-label="Sections">
-      <a href="#readme">README</a>
-      <a href="#features">features</a>
-      <a href="#harness">harness</a>
-      <a href="#decisions">decisions</a>
-      <a href="#toolchain">toolchain</a>
-      <a href="#handoff">contact</a>
+      <a href="#work"><kbd>[W]</kbd> Work</a>
+      <a href="#harness"><kbd>[H]</kbd> Harness</a>
+      <a href="#decisions"><kbd>[D]</kbd> Experience</a>
+      <a href="#contact"><kbd>[C]</kbd> Contact</a>
     </nav>
-    <button class="theme" id="themeBtn" type="button" aria-label="Toggle light or dark theme">theme</button>
+    <button class="theme" id="themeBtn" type="button" aria-label="Toggle light or dark theme">Theme[T]</button>
   </div>
-</div>
+</header>
 
 <main id="top">
 
-  <!-- Session header -->
-  <header class="session">
+  <!-- Hero -->
+  <section class="hero" aria-label="Introduction">
+    <span class="cross" style="left:16px;top:68px"></span>
+    <span class="cross" style="right:16px;top:68px"></span>
     <div class="wrap">
-      <p class="prompt"><span class="sig">$</span> harness status --profile maideps</p>
-      <h1>Maidelín<br />Prieto Soto</h1>
-      <p class="claim">I build software with AI coding agents, <em>every change tested and recorded</em>. And I build AI agents that <em>keep a human in the loop</em>.</p>
-      <dl class="kv">
-        <dt>role</dt><dd>Agentic Engineer · AI / Full-Stack</dd>
-        <dt>based</dt><dd>Barcelona, Spain</dd>
-        <dt>shipping</dt><dd>15+ years of production software</dd>
-        <dt>speaks</dt><dd>Spanish · English</dd>
-        <dt>status</dt><dd><span class="pass">●</span> open to AI / full-stack roles</dd>
-        <dt>ci</dt><dd id="ciSummary"><span class="pass">●</span> every public repo passing on its default branch</dd>
-      </dl>
-      <div class="actions">
-        <a class="act go" href="mailto:maidelin.prieto@gmail.com">→ email me</a>
-        <a class="act" href="https://github.com/maideps">github.com/maideps</a>
-        <a class="act" href="#features">see features ↓</a>
+      <div class="hero-top">
+        <div class="name">Maidelín Prieto Soto<br /><span class="faint">Agentic Engineer · AI / Full-Stack</span></div>
+        <div class="hide-sm">15+ years shipping<br />production software.</div>
+        <div>I build software with <b>AI coding agents</b>, every change tested and recorded, and <b>AI agents that keep a human in the loop</b>.</div>
       </div>
-    </div>
-  </header>
 
-  <!-- README -->
-  <section class="file" id="readme">
-    <div class="wrap">
-      <div class="file-head">
-        <span class="file-name">README.md</span>
-        <h2>Complex requirements, software that stays understandable.</h2>
+      <div class="hero-mid" aria-hidden="true">
+        <svg id="loop" viewBox="-60 -40 520 480">
+          <circle class="loop-ring" cx="200" cy="200" r="150" />
+          <path class="loop-trail" id="trail" d="" />
+          <g id="gates"></g>
+          <circle class="pulse-dot" id="pulse" r="6" cx="200" cy="50" />
+          <text class="loop-center" x="200" y="188" text-anchor="middle">feature</text>
+          <text class="loop-center-big" id="loopCount" x="200" y="220" text-anchor="middle">F-01</text>
+        </svg>
       </div>
-      <div class="readme">
-        <div>
-          <p>I am a Computer Science Engineer with 15+ years across web, backend, mobile and enterprise software: hospital emergency management, ERP/CRM implementations, multi-repository product platforms and, now, AI products. I am most comfortable where requirements are complex, integrations matter and the software has to stay understandable long after the first release.</p>
-          <p>I develop with AI coding agents every day, under my own open-source harness, <a href="https://github.com/maideps/ai-harness-framework">ai-harness-framework</a>. <strong>The agent writes code; I own the design, the review and the result.</strong></p>
-          <p class="dim">Underneath the workflow: keep the architecture proportional to the problem, automate repetition rather than judgment, and understand the business process before the first line of code.</p>
+
+      <h1><span class="ln"><span>AI drafts.</span></span><span class="ln"><span class="alt">Humans decide.</span></span></h1>
+
+      <div class="hero-foot">
+        <p>Barcelona-based. Every project below ships with its <strong>CI gates</strong> and <strong>real evaluation numbers</strong>, checked live against GitHub.</p>
+        <div class="actions">
+          <a class="act go" href="mailto:maidelin.prieto@gmail.com">Email me →</a>
+          <a class="act" href="https://github.com/maideps">GitHub</a>
         </div>
-        <aside class="status-box" aria-label="Currently">
-          <header>## currently</header>
-          <ul>
-            <li><span>▸</span><span>Full-Stack Software Developer at <a href="https://github.com/aleph-engineering-gmbh">Aleph Engineering</a>, on a 15+ repository recycling-rewards platform</span></li>
-            <li><span>▸</span><span>Building <a href="https://github.com/maideps/studio-booking-saas">studio-booking-saas</a> and <a href="https://github.com/maideps/ai-app-chassis">ai-app-chassis</a></span></li>
-            <li><span>▸</span><span>Looking for teams that do AI-assisted engineering with discipline</span></li>
-          </ul>
-        </aside>
       </div>
     </div>
   </section>
 
-  <!-- Features -->
-  <section class="file" id="features">
+  <!-- About -->
+  <section class="sec" id="about">
     <div class="wrap">
-      <div class="file-head">
-        <span class="file-name">features.json</span>
-        <h2>Public projects, each built under the harness</h2>
-        <p class="file-sub">Every project ships with its gates in CI. The gates listed are the real CI steps; the CI line is checked live against GitHub when you open this page.</p>
+      <div class="about">
+        <div class="label">00 / <b>About</b></div>
+        <div class="reveal">
+          <p class="about-lead">Complex requirements, integrations that matter, and software that has to <mark>stay understandable</mark> long after the first release. That's where I do my best work.</p>
+          <div class="about-cols">
+            <p>Computer Science Engineer with 15+ years across web, backend, mobile and enterprise software: hospital emergency management, ERP/CRM implementations, multi-repository product platforms and, now, AI products.</p>
+            <p>I develop with AI coding agents every day, under my own open-source harness, <a href="https://github.com/maideps/ai-harness-framework">ai-harness-framework</a>. <strong>The agent writes code; I own the design, the review and the result.</strong></p>
+          </div>
+          <div class="now">
+            <div><span class="k">Now</span>Full-Stack Software Developer at <a href="https://github.com/aleph-engineering-gmbh">Aleph Engineering</a></div>
+            <div><span class="k">Building</span><a href="https://github.com/maideps/studio-booking-saas">studio-booking-saas</a>, <a href="https://github.com/maideps/ai-app-chassis">ai-app-chassis</a></div>
+            <div><span class="k">Open to</span>AI / full-stack roles where AI-assisted engineering is done with discipline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">01 / <b>Work</b></div>
+        <div>
+          <h2 class="reveal">Selected work,<br />with the evidence</h2>
+          <p class="sec-sub reveal">Public projects built with AI coding agents under the harness. The gates are the real CI steps; the CI status is checked live when you open this page.</p>
+        </div>
       </div>
 
-      <div class="features">
-        <div class="features-head"><span>id</span><span>feature</span><span style="text-align:right">status</span></div>
-
-        <article class="feat" data-repo="ai-issue-triage" data-branch="main">
-          <div class="feat-row">
-            <span class="fid">F-01</span>
-            <div>
-              <h3 class="fname"><a href="https://github.com/maideps/ai-issue-triage">ai-issue-triage</a></h3>
-              <p class="fdesc">Proposes a label, finds likely duplicates and drafts a doc-grounded reply for a maintainer to approve. Hybrid retrieval (pgvector + BM25), a LangGraph agent with a mandatory human-approval gate, guardrails and an MCP server. Evaluated on 9,411 real astral-sh/uv issues.</p>
-              <table class="evals" aria-label="Evaluation results">
-                <tr><td>duplicate recall@10</td><td>0.527</td><td>baseline ~0.40 (vector or BM25 alone)</td></tr>
-                <tr><td>type macro-F1</td><td>0.592</td><td>baseline 0.143 (always "bug")</td></tr>
-              </table>
-              <a class="artifact" href="https://raw.githubusercontent.com/maideps/ai-issue-triage/main/docs/images/review.png" target="_blank" rel="noopener">
-                <span class="cap"><span>artifact · docs/images/review.png</span><span>open ↗</span></span>
-                <img src="https://raw.githubusercontent.com/maideps/ai-issue-triage/main/docs/images/review.png" alt="ai-issue-triage: an issue beside a draft reply that quotes the uv docs, waiting for a maintainer's decision" loading="lazy" width="800" height="500" />
-              </a>
-              <ul class="gates"><li>verify project</li><li>verify architecture</li><li>golden-set eval gate</li><li>compose valid</li></ul>
-              <p class="stack">FastAPI · PostgreSQL + pgvector · LangGraph · scikit-learn · React · Docker</p>
+      <div class="projects">
+        <article class="proj reveal" data-repo="ai-issue-triage" data-branch="main">
+          <div>
+            <a class="proj-shot" href="https://raw.githubusercontent.com/maideps/ai-issue-triage/main/docs/images/review.png" target="_blank" rel="noopener" aria-label="Open the ai-issue-triage screenshot full size">
+              <img src="https://raw.githubusercontent.com/maideps/ai-issue-triage/main/docs/images/review.png" alt="ai-issue-triage: an issue beside a draft reply that quotes the uv docs, waiting for a maintainer's decision" loading="lazy" width="800" height="500" />
+              <span class="tagline">AI agent · RAG</span>
+              <span class="zoom">Open full size ↗</span>
+            </a>
+            <div class="proj-meta"><span>F-01 · <b>ai-issue-triage</b></span><span>Oct 2026 –</span></div>
+          </div>
+          <div class="proj-body">
+            <div class="status"><span class="st shipped">Shipped</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></div>
+            <h3><a href="https://github.com/maideps/ai-issue-triage">ai-issue-triage</a></h3>
+            <p>Proposes a label, finds likely duplicates and drafts a doc-grounded reply for a maintainer to approve. Hybrid retrieval, a LangGraph agent with a mandatory human-approval gate, guardrails and an MCP server. Evaluated on 9,411 real astral-sh/uv issues.</p>
+            <div class="evals">
+              <div class="eval"><div class="v" data-count="0.527">0.527</div><div class="k">duplicate recall@10</div><div class="b">baseline ~0.40</div></div>
+              <div class="eval"><div class="v" data-count="0.592">0.592</div><div class="k">type macro-F1</div><div class="b">baseline 0.143</div></div>
             </div>
-            <div class="fstatus"><span class="st shipped">● shipped</span><span class="ci">ci</span></div>
+            <ul class="gates" aria-label="CI gates"><li><span>verify project</span></li><li><span>verify architecture</span></li><li><span>golden-set eval gate</span></li><li><span>compose file valid</span></li></ul>
+            <p class="stack">FastAPI · PostgreSQL + pgvector · LangGraph · scikit-learn · React · Docker</p>
+            <a class="more" href="https://github.com/maideps/ai-issue-triage">View repository →</a>
           </div>
         </article>
 
-        <article class="feat" data-repo="ai-invoice-intake" data-branch="main">
-          <div class="feat-row">
-            <span class="fid">F-02</span>
-            <div>
-              <h3 class="fname"><a href="https://github.com/maideps/ai-invoice-intake">ai-invoice-intake</a></h3>
-              <p class="fdesc">AI drafts, a person decides: every extracted field is checked against the source PDF before approval. Three roles, an append-only audit trail enforced by a database trigger, HMAC-signed idempotent webhooks and background jobs with retries. One <code>docker compose up</code>.</p>
-              <a class="artifact" href="https://raw.githubusercontent.com/maideps/ai-invoice-intake/main/docs/images/review.png" target="_blank" rel="noopener">
-                <span class="cap"><span>artifact · docs/images/review.png</span><span>open ↗</span></span>
-                <img src="https://raw.githubusercontent.com/maideps/ai-invoice-intake/main/docs/images/review.png" alt="ai-invoice-intake: the source PDF beside the extracted fields and their confidence" loading="lazy" width="1440" height="900" />
-              </a>
-              <ul class="gates"><li>lint</li><li>typecheck</li><li>test</li><li>build</li><li>e2e</li><li>architecture rules</li><li>compose smoke test</li></ul>
-              <p class="stack">FastAPI · PostgreSQL · Redis · React · TypeScript · Playwright · Docker</p>
-            </div>
-            <div class="fstatus"><span class="st shipped">● v1.0.0</span><span class="ci">ci</span></div>
+        <article class="proj reveal" data-repo="ai-invoice-intake" data-branch="main">
+          <div>
+            <a class="proj-shot" href="https://raw.githubusercontent.com/maideps/ai-invoice-intake/main/docs/images/review.png" target="_blank" rel="noopener" aria-label="Open the ai-invoice-intake screenshot full size">
+              <img src="https://raw.githubusercontent.com/maideps/ai-invoice-intake/main/docs/images/review.png" alt="ai-invoice-intake: the source PDF beside the extracted fields and their confidence" loading="lazy" width="1440" height="900" />
+              <span class="tagline">Human-in-the-loop</span>
+              <span class="zoom">Open full size ↗</span>
+            </a>
+            <div class="proj-meta"><span>F-02 · <b>ai-invoice-intake</b></span><span>Oct 2026 –</span></div>
+          </div>
+          <div class="proj-body">
+            <div class="status"><span class="st shipped">v1.0.0</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></div>
+            <h3><a href="https://github.com/maideps/ai-invoice-intake">ai-invoice-intake</a></h3>
+            <p>AI drafts, a person decides: every extracted field is checked against the source PDF before approval. Three roles, an append-only audit trail enforced by a database trigger, HMAC-signed idempotent webhooks and background jobs with retries. One <code>docker compose up</code>.</p>
+            <ul class="gates" aria-label="CI gates"><li><span>lint · typecheck</span></li><li><span>test · build</span></li><li><span>end-to-end (Playwright)</span></li><li><span>architecture rules</span></li><li><span>compose smoke test</span></li></ul>
+            <p class="stack">FastAPI · PostgreSQL · Redis · React · TypeScript · Playwright · Docker</p>
+            <a class="more" href="https://github.com/maideps/ai-invoice-intake">View repository →</a>
           </div>
         </article>
+      </div>
 
-        <article class="feat" data-repo="studio-booking-saas" data-branch="main">
-          <div class="feat-row">
-            <span class="fid">F-03</span>
-            <div>
-              <h3 class="fname"><a href="https://github.com/maideps/studio-booking-saas">studio-booking-saas</a></h3>
-              <p class="fdesc">Multi-tenant booking and membership SaaS. Tenant isolation, race-free bookings and exactly-once Stripe webhooks, proven by tests on a real PostgreSQL.</p>
-              <ul class="gates"><li>verify project</li><li>verify architecture</li></ul>
-              <p class="stack">Laravel · Vue 3 · Inertia · PostgreSQL · Pest · Docker</p>
-            </div>
-            <div class="fstatus"><span class="st prog">◐ in progress</span><span class="ci">ci</span></div>
-          </div>
-        </article>
-
-        <article class="feat" data-repo="ai-harness-framework" data-branch="master">
-          <div class="feat-row">
-            <span class="fid">F-04</span>
-            <div>
-              <h3 class="fname"><a href="https://github.com/maideps/ai-harness-framework">ai-harness-framework</a></h3>
-              <p class="fdesc">The harness behind every project here: feature list, one task at a time, layered verification gates, sprint contracts and session handoffs. Tested on Node, Python, Go and Rust projects.</p>
-              <ul class="gates"><li>full harness check</li><li>adoption matrix</li><li>architecture rules</li><li>eval graders</li><li>windows runner</li></ul>
-              <p class="stack">JavaScript · Node 18 / 24 · Linux + Windows</p>
-            </div>
-            <div class="fstatus"><span class="st shipped">● v0.5.0</span><span class="ci">ci</span></div>
-          </div>
-        </article>
-
-        <article class="feat" data-repo="ai-codebase-auditor" data-branch="main">
-          <div class="feat-row">
-            <span class="fid">F-05</span>
-            <div>
-              <h3 class="fname"><a href="https://github.com/maideps/ai-codebase-auditor">ai-codebase-auditor</a></h3>
-              <p class="fdesc">Decides whether AI coding agents can safely work in a codebase, legacy systems first: adopt, adapt or prepare first. Calibrated on five real repositories, including Redmine, phpBB and Struts.</p>
-              <ul class="gates"><li>verify project</li><li>verify architecture</li><li>github action e2e</li></ul>
-              <p class="stack">TypeScript · CLI · GitHub Action</p>
-            </div>
-            <div class="fstatus"><span class="st shipped">● working</span><span class="ci">ci</span></div>
-          </div>
-        </article>
-
-        <article class="feat" data-repo="ai-app-chassis" data-branch="main">
-          <div class="feat-row">
-            <span class="fid">F-06</span>
-            <div>
-              <h3 class="fname"><a href="https://github.com/maideps/ai-app-chassis">ai-app-chassis</a></h3>
-              <p class="fdesc">The base I build LLM apps on, extracted from the apps above: provider port with a fake model, per-step routing, cost ledger, versioned prompts, guardrails and an eval gate.</p>
-              <ul class="gates"><li>verify project</li><li>verify architecture</li></ul>
-              <p class="stack">Python · FastAPI · Pydantic · LiteLLM</p>
-            </div>
-            <div class="fstatus"><span class="st prog">◐ early</span><span class="ci">ci</span></div>
-          </div>
-        </article>
-
-        <article class="feat" data-repo="orders-nl2sql-api" data-branch="main">
-          <div class="feat-row">
-            <span class="fid">F-07</span>
-            <div>
-              <h3 class="fname"><a href="https://github.com/maideps/orders-nl2sql-api">orders-nl2sql-api</a></h3>
-              <p class="fdesc">An orders data pipeline and a FastAPI endpoint that answers natural-language questions with validated SQL.</p>
-              <ul class="gates"><li>checks</li></ul>
-              <p class="stack">Python · FastAPI · SQL</p>
-            </div>
-            <div class="fstatus"><span class="st shipped">● working</span><span class="ci">ci</span></div>
-          </div>
-        </article>
+      <p class="minor-title reveal">More from features.json</p>
+      <div class="minor">
+        <a class="row reveal" href="https://github.com/maideps/studio-booking-saas" data-repo="studio-booking-saas" data-branch="main">
+          <span class="id">F-03</span>
+          <h3>studio-booking-saas</h3>
+          <p>Multi-tenant booking and membership SaaS. Tenant isolation, race-free bookings and exactly-once Stripe webhooks, proven by tests on a real PostgreSQL.<span class="gl">verify project · verify architecture</span></p>
+          <span class="status"><span class="st prog">In progress</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
+        </a>
+        <a class="row reveal" href="https://github.com/maideps/ai-harness-framework" data-repo="ai-harness-framework" data-branch="master">
+          <span class="id">F-04</span>
+          <h3>ai-harness-framework</h3>
+          <p>The harness behind every project here: feature list, one task at a time, layered verification gates, sprint contracts and session handoffs. Tested on Node, Python, Go and Rust projects.<span class="gl">full harness check · adoption matrix · eval graders · windows runner</span></p>
+          <span class="status"><span class="st shipped">v0.5.0</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
+        </a>
+        <a class="row reveal" href="https://github.com/maideps/ai-codebase-auditor" data-repo="ai-codebase-auditor" data-branch="main">
+          <span class="id">F-05</span>
+          <h3>ai-codebase-auditor</h3>
+          <p>Decides whether AI coding agents can safely work in a codebase, legacy systems first. Calibrated on five real repositories, including Redmine, phpBB and Struts.<span class="gl">verify project · verify architecture · GitHub Action e2e</span></p>
+          <span class="status"><span class="st shipped">Working</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
+        </a>
+        <a class="row reveal" href="https://github.com/maideps/ai-app-chassis" data-repo="ai-app-chassis" data-branch="main">
+          <span class="id">F-06</span>
+          <h3>ai-app-chassis</h3>
+          <p>The base I build LLM apps on: provider port with a fake model, per-step routing, cost ledger, versioned prompts, guardrails and an eval gate.<span class="gl">verify project · verify architecture</span></p>
+          <span class="status"><span class="st prog">Early</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
+        </a>
+        <a class="row reveal" href="https://github.com/maideps/orders-nl2sql-api" data-repo="orders-nl2sql-api" data-branch="main">
+          <span class="id">F-07</span>
+          <h3>orders-nl2sql-api</h3>
+          <p>An orders data pipeline and a FastAPI endpoint that answers natural-language questions with validated SQL.<span class="gl">checks</span></p>
+          <span class="status"><span class="st shipped">Working</span><span class="ci"><span class="dot"></span><span class="ci-t">CI</span></span></span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- Harness -->
-  <section class="file" id="harness">
+  <section class="sec" id="harness">
     <div class="wrap">
-      <div class="file-head">
-        <span class="file-name">HARNESS.md</span>
-        <h2>How I work with AI coding agents</h2>
-        <p class="file-sub">The same loop runs for every feature. The agent can't skip a step, and neither can I.</p>
+      <div class="sec-head">
+        <div class="label">02 / <b>Harness</b></div>
+        <div>
+          <h2 class="reveal">How I work with<br />AI coding agents</h2>
+          <p class="sec-sub reveal">The same loop runs for every feature. The agent can't skip a step, and neither can I.</p>
+        </div>
       </div>
-      <ol class="pipeline">
-        <li><div class="step"><span>01</span><b>spec</b></div><div><h3>Spec first</h3><p>Scope, architecture and standards are written down before any code.</p></div></li>
-        <li><div class="step"><span>02</span><b>feature</b></div><div><h3>One at a time</h3><p>Work is split into a feature list, with a contract for each step.</p></div></li>
-        <li><div class="step"><span>03</span><b>gates</b></div><div><h3>Gates decide</h3><p>Lint, type check, tests, build and end-to-end must pass. A skipped check doesn't count as verified.</p></div></li>
-        <li><div class="step"><span>04</span><b>log</b></div><div><h3>Decisions recorded</h3><p>Each non-obvious choice goes into a decisions log, so the reasoning outlives the session.</p></div></li>
-        <li><div class="step"><span>05</span><b>review</b></div><div><h3>A human reviews</h3><p>Agent output is a draft until I have read it and accepted it.</p></div></li>
+      <ol class="pipeline reveal" id="pipeline">
+        <li><span class="n">01</span><h3>Spec first</h3><p>Scope, architecture and standards are written down before any code.</p></li>
+        <li><span class="n">02</span><h3>One feature</h3><p>Work is split into a feature list, with a contract for each step.</p></li>
+        <li><span class="n">03</span><h3>Gates decide</h3><p>Lint, type check, tests, build and end-to-end must pass. A skipped check doesn't count as verified.</p></li>
+        <li><span class="n">04</span><h3>Log decisions</h3><p>Each non-obvious choice goes into a decisions log, so the reasoning outlives the session.</p></li>
+        <li><span class="n">05</span><h3>Human review</h3><p>Agent output is a draft until I have read it and accepted it.</p></li>
       </ol>
-      <p class="log-note">The projects also test the framework. Building ai-invoice-intake turned up two bugs in the harness (<a href="https://github.com/maideps/ai-harness-framework/blob/master/DECISIONS.md#d-021-backup-ids-are-forced-strictly-monotonic-not-left-to-clock-resolution">D-021</a>, <a href="https://github.com/maideps/ai-harness-framework/blob/master/DECISIONS.md#d-022-adoption-matrix-fixtures-use-canonical-layer-scripts-not-the-host-repos-customised-ones">D-022</a>) and <a href="https://github.com/maideps/ai-harness-framework/issues?q=is%3Aissue%20created%3A2026-10-14">nine improvement issues</a>, all fixed upstream.</p>
+      <p class="log-note reveal"><b>// the projects test the framework too.</b> Building ai-invoice-intake turned up two bugs in the harness (<a href="https://github.com/maideps/ai-harness-framework/blob/master/DECISIONS.md#d-021-backup-ids-are-forced-strictly-monotonic-not-left-to-clock-resolution">D-021</a>, <a href="https://github.com/maideps/ai-harness-framework/blob/master/DECISIONS.md#d-022-adoption-matrix-fixtures-use-canonical-layer-scripts-not-the-host-repos-customised-ones">D-022</a>) and <a href="https://github.com/maideps/ai-harness-framework/issues?q=is%3Aissue%20created%3A2026-10-14">nine improvement issues</a>, all fixed upstream.</p>
     </div>
   </section>
 
   <!-- Decisions -->
-  <section class="file" id="decisions">
+  <section class="sec" id="decisions">
     <div class="wrap">
-      <div class="file-head">
-        <span class="file-name">DECISIONS.md</span>
-        <h2>Experience, newest first</h2>
-        <p class="file-sub">Client work is private, so it's described at a high level.</p>
+      <div class="sec-head">
+        <div class="label">03 / <b>Experience</b></div>
+        <div>
+          <h2 class="reveal">15 years of<br />real systems</h2>
+          <p class="sec-sub reveal">Logged like decisions, newest first. Client work is private, so it's described at a high level.</p>
+        </div>
       </div>
       <div class="decisions">
-        <article class="dec">
-          <div><span class="did">D-005</span></div>
+        <article class="dec reveal">
+          <span class="did">D-005</span>
           <span class="dwhen">2026 – now</span>
-          <div>
-            <h3>Full-Stack Software Developer <span class="now-tag">current</span></h3>
-            <p class="org">Aleph Engineering · Germany / Remote</p>
-            <ul>
-              <li><b>Imagined Earth</b><span>Reverse-vending and recycling-rewards platform: mobile apps, backend services and web interfaces across 15+ repositories, plus Android releases. Flutter, Laravel, TypeScript, React, Vue.</span></li>
-              <li><b>Citykleta</b><span>Project manager for a bike-rental platform across 7 repositories: ticketed plan, C4 architecture, ADRs, OpenAPI and runbooks. Flutter, Node.js, React.</span></li>
-            </ul>
-          </div>
+          <div><h3>Full-Stack Software Developer</h3><p class="org">Aleph Engineering · Germany / Remote</p><span class="now-tag">Current</span></div>
+          <ul>
+            <li><b>Imagined Earth</b><span>Reverse-vending and recycling-rewards platform: mobile apps, backend services and web interfaces across 15+ repositories, plus Android releases.</span></li>
+            <li><b>Citykleta</b><span>Project manager for a bike-rental platform across 7 repositories: ticketed plan, C4 architecture, ADRs, OpenAPI and runbooks.</span></li>
+          </ul>
         </article>
-        <article class="dec">
-          <div><span class="did">D-004</span></div>
+        <article class="dec reveal">
+          <span class="did">D-004</span>
           <span class="dwhen">2024 – now</span>
-          <div>
-            <h3>AI Workflow Developer &amp; Operations Lead <span class="now-tag">current</span></h3>
-            <p class="org">Cuban Engineer · Remote</p>
-            <ul>
-              <li><b>HireLens</b><span>Backend for structured CV analysis, candidate scoring and interview-question generation with the OpenAI Responses API. FastAPI.</span></li>
-              <li><b>Marketing automation</b><span>Pipeline that turns structured editorial plans into branded, automatically styled Google Docs. Python, Docs/Drive APIs.</span></li>
-            </ul>
-          </div>
+          <div><h3>AI Workflow Developer &amp; Operations Lead</h3><p class="org">Cuban Engineer · Remote</p><span class="now-tag">Current</span></div>
+          <ul>
+            <li><b>HireLens</b><span>Backend for structured CV analysis, candidate scoring and interview-question generation with the OpenAI Responses API.</span></li>
+            <li><b>Marketing automation</b><span>Pipeline that turns structured editorial plans into branded, automatically styled Google Docs.</span></li>
+          </ul>
         </article>
-        <article class="dec">
-          <div><span class="did">D-003</span></div>
+        <article class="dec reveal">
+          <span class="did">D-003</span>
           <span class="dwhen">2023 – 2024</span>
-          <div>
-            <h3>Zoho Developer</h3>
-            <p class="org">Zeus4 · USA / Remote</p>
-            <ul>
-              <li><b>Zoho CRM</b><span>Custom modules, workflows, Canvas interfaces, Deluge functions and cross-application integrations for US clients.</span></li>
-            </ul>
-          </div>
+          <div><h3>Zoho Developer</h3><p class="org">Zeus4 · USA / Remote</p></div>
+          <ul>
+            <li><b>Zoho CRM</b><span>Custom modules, workflows, Canvas interfaces, Deluge functions and cross-application integrations for US clients.</span></li>
+          </ul>
         </article>
-        <article class="dec">
-          <div><span class="did">D-002</span></div>
+        <article class="dec reveal">
+          <span class="did">D-002</span>
           <span class="dwhen">2009 – 2022</span>
-          <div>
-            <h3>Project Manager &amp; Software Developer</h3>
-            <p class="org">Desoft · Cuba</p>
-            <ul>
-              <li><b>SIUM</b><span>Incident, resource and workflow management for hospital emergency departments. Symfony, PostgreSQL.</span></li>
-              <li><b>Enterprise ERP/CRM</b><span>Implementations for water management, ITIL service desks, honey production and luxury manufacturing. Odoo, PostgreSQL.</span></li>
-            </ul>
-          </div>
+          <div><h3>Project Manager &amp; Software Developer</h3><p class="org">Desoft · Cuba</p></div>
+          <ul>
+            <li><b>SIUM</b><span>Incident, resource and workflow management for hospital emergency departments.</span></li>
+            <li><b>Enterprise ERP/CRM</b><span>Implementations for water management, ITIL service desks, honey production and luxury manufacturing.</span></li>
+          </ul>
         </article>
-        <article class="dec">
-          <div><span class="did">D-001</span></div>
+        <article class="dec reveal">
+          <span class="did">D-001</span>
           <span class="dwhen">2004 – 2015</span>
-          <div>
-            <h3>Computer Science foundations</h3>
-            <p class="org">BSc. Computer Science Engineering, University of Informatics Sciences (2004–2009) · MSc. Applied Computing, University of Sancti Spíritus “José Martí” (2013–2015)</p>
-          </div>
+          <div><h3>Computer Science</h3><p class="org">Education</p></div>
+          <ul>
+            <li><b>MSc. Applied Computing</b><span>University of Sancti Spíritus “José Martí”, 2013–2015</span></li>
+            <li><b>BSc. Computer Science Engineering</b><span>University of Informatics Sciences, 2004–2009</span></li>
+          </ul>
         </article>
       </div>
     </div>
   </section>
 
   <!-- Toolchain -->
-  <section class="file" id="toolchain">
+  <section class="sec" id="toolchain">
     <div class="wrap">
-      <div class="file-head">
-        <span class="file-name">toolchain.lock</span>
-        <h2>What I build with</h2>
+      <div class="sec-head">
+        <div class="label">04 / <b>Toolchain</b></div>
+        <div><h2 class="reveal">What I build with</h2></div>
       </div>
-      <dl class="deps">
-        <div><dt>ai</dt><dd>RAG (pgvector + BM25), LangGraph, LiteLLM, OpenAI API, sentence-transformers, scikit-learn, MCP, LLM evaluation</dd></div>
-        <div><dt>backend</dt><dd>Python, FastAPI, Pydantic, PHP, Laravel, Symfony, Node.js</dd></div>
-        <div><dt>frontend</dt><dd>TypeScript, React, Vue 3, Inertia.js, Flutter, Dart</dd></div>
-        <div><dt>data</dt><dd>PostgreSQL, MySQL, SQL Server, Redis</dd></div>
-        <div><dt>delivery</dt><dd>Docker, GitHub Actions, AWS, Firebase</dd></div>
-        <div><dt>agents</dt><dd>Claude Code, Codex, Gemini CLI, GitHub Copilot</dd></div>
-        <div><dt>erp/crm</dt><dd>Odoo, Zoho CRM</dd></div>
-        <div><dt>languages</dt><dd>Spanish (native), English (professional)</dd></div>
+      <dl class="deps reveal">
+        <div><dt>AI</dt><dd>RAG (pgvector + BM25), LangGraph, LiteLLM, OpenAI API, sentence-transformers, scikit-learn, MCP, LLM evaluation</dd></div>
+        <div><dt>Backend</dt><dd>Python, FastAPI, Pydantic, PHP, Laravel, Symfony, Node.js</dd></div>
+        <div><dt>Frontend</dt><dd>TypeScript, React, Vue 3, Inertia.js, Flutter, Dart</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, MySQL, SQL Server, Redis</dd></div>
+        <div><dt>Delivery</dt><dd>Docker, GitHub Actions, AWS, Firebase</dd></div>
+        <div><dt>Agents</dt><dd>Claude Code, Codex, Gemini CLI, GitHub Copilot</dd></div>
+        <div><dt>ERP / CRM</dt><dd>Odoo, Zoho CRM</dd></div>
+        <div><dt>Languages</dt><dd>Spanish (native), English (professional)</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- Handoff -->
-  <section class="file handoff" id="handoff">
+  <!-- Contact -->
+  <section class="sec contact" id="contact">
     <div class="wrap">
-      <span class="file-name">handoff.md</span>
-      <p class="big">Next session: yours.</p>
-      <p>Happy to talk about AI agents, backend systems, enterprise software and practical, disciplined uses of AI in engineering.</p>
-      <a class="email" href="mailto:maidelin.prieto@gmail.com">maidelin.prieto@gmail.com</a>
+      <div class="label" style="margin-bottom:28px">05 / <b>Contact</b></div>
+      <h2 class="reveal">Next session:<br /><span>yours.</span></h2>
+      <div class="contact-row reveal">
+        <p>Happy to talk about AI agents, backend systems, enterprise software and practical, disciplined uses of AI in engineering.</p>
+        <a class="email" href="mailto:maidelin.prieto@gmail.com">maidelin.prieto@gmail.com</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> Maidelín Prieto Soto · Barcelona</span>
-    <span id="footStatus">session closed · gates green</span>
+    <span>© <span id="year">2026</span> Maidelín Prieto Soto</span>
+    <span><a href="https://github.com/maideps" style="color:inherit">github.com/maideps</a></span>
   </div>
 </footer>
 
+<div class="hud" aria-label="Status bar">
+  <div class="wrap">
+    <span class="l" id="clock">Barcelona</span>
+    <span class="c"><span class="dot" id="hudDot"></span><span id="hudCi">Checking CI…</span></span>
+    <span class="r" id="scrollPct">00 / Intro</span>
+  </div>
+</div>
+
 <script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
   document.getElementById("year").textContent = new Date().getFullYear();
+  requestAnimationFrame(function () { setTimeout(function () { root.classList.add("ready"); }, 60); });
 
-  // Theme toggle
-  (function () {
-    var btn = document.getElementById("themeBtn");
-    function current() {
-      return document.documentElement.getAttribute("data-theme") ||
-        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    }
-    function label() { btn.textContent = current() === "dark" ? "theme: dark" : "theme: light"; }
-    label();
-    btn.addEventListener("click", function () {
-      var next = current() === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-      label();
-    });
-  })();
+  /* ---- Theme ---- */
+  function theme() { return root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
+  function toggleTheme() {
+    var next = theme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  }
+  document.getElementById("themeBtn").addEventListener("click", toggleTheme);
 
-  // Live CI status from the GitHub API (falls back silently)
-  (function () {
-    var rows = Array.prototype.slice.call(document.querySelectorAll("[data-repo]"));
-    var KEY = "ci-cache-v1", TTL = 10 * 60 * 1000, cache = {};
-    try { cache = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) {}
+  /* ---- Keyboard shortcuts ---- */
+  var keys = { w: "#work", h: "#harness", d: "#decisions", c: "#contact" };
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target.tagName; if (t === "INPUT" || t === "TEXTAREA" || e.target.isContentEditable) return;
+    var k = e.key.toLowerCase();
+    if (k === "t") toggleTheme();
+    else if (keys[k]) { document.querySelector(keys[k]).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
+  });
 
-    function ago(iso) {
-      var d = (Date.now() - new Date(iso).getTime()) / 1000;
-      if (d < 3600) return Math.max(1, Math.round(d / 60)) + "m ago";
-      if (d < 86400) return Math.round(d / 3600) + "h ago";
-      return Math.round(d / 86400) + "d ago";
-    }
+  /* ---- HUD: Barcelona clock ---- */
+  var clock = document.getElementById("clock");
+  function tick() {
+    try {
+      var now = new Date();
+      var time = now.toLocaleTimeString("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit" });
+      var tz = now.toLocaleTimeString("en-GB", { timeZone: "Europe/Madrid", timeZoneName: "short" }).split(" ").pop();
+      clock.textContent = "Barcelona · " + time + " " + tz;
+    } catch (e) { clock.textContent = "Barcelona"; }
+  }
+  tick(); setInterval(tick, 15000);
 
-    function fetchRun(repo, branch) {
-      var hit = cache[repo];
-      if (hit && Date.now() - hit.t < TTL) return Promise.resolve(hit.run);
-      var url = "https://api.github.com/repos/maideps/" + repo + "/actions/runs?status=completed&per_page=1&branch=" + encodeURIComponent(branch);
-      return fetch(url, { headers: { Accept: "application/vnd.github+json" } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (j) {
-          var w = j.workflow_runs && j.workflow_runs[0];
-          var run = w ? { conclusion: w.conclusion, at: w.updated_at, url: w.html_url } : null;
-          cache[repo] = { t: Date.now(), run: run };
-          return run;
-        });
-    }
+  /* ---- HUD: section indicator ---- */
+  var secs = [["about", "00 / About"], ["work", "01 / Work"], ["harness", "02 / Harness"], ["decisions", "03 / Experience"], ["toolchain", "04 / Toolchain"], ["contact", "05 / Contact"]];
+  var pctEl = document.getElementById("scrollPct");
+  function onScroll() {
+    var label = "Intro", y = scrollY + innerHeight * 0.4;
+    secs.forEach(function (s) { var el = document.getElementById(s[0]); if (el && el.offsetTop <= y) label = s[1]; });
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var pct = max > 0 ? Math.round(scrollY / max * 100) : 0;
+    pctEl.textContent = label + " · " + (pct < 10 ? "0" : "") + pct + "%";
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-    Promise.all(rows.map(function (row) {
-      var el = row.querySelector(".ci");
-      return fetchRun(row.dataset.repo, row.dataset.branch || "main").then(function (run) {
-        if (!run) { el.textContent = ""; return null; }
-        var ok = run.conclusion === "success";
-        el.innerHTML = "";
-        var a = document.createElement("a");
-        a.href = run.url; a.style.color = "inherit";
-        a.textContent = (ok ? "ci passing · " : "ci " + run.conclusion + " · ") + ago(run.at);
-        el.appendChild(a);
-        el.classList.add(ok ? "ok" : "bad");
-        return ok;
-      }).catch(function () { el.textContent = ""; return null; });
-    })).then(function (results) {
-      try { sessionStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) {}
-      var known = results.filter(function (r) { return r !== null; });
-      if (!known.length) return;
-      var passing = known.filter(Boolean).length;
-      var all = passing === known.length;
-      document.getElementById("ciSummary").innerHTML =
-        '<span class="' + (all ? "pass" : "wip") + '">●</span> ' + passing + "/" + known.length +
-        " public repos passing CI <span class=\"faint\">(checked live)</span>";
-      document.getElementById("footStatus").textContent =
-        "session closed · " + passing + "/" + known.length + " gates green";
-    });
-  })();
+  /* ---- Reveal on scroll ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- Count-up for eval numbers ---- */
+  var counters = document.querySelectorAll("[data-count]");
+  if (!reduce && "IntersectionObserver" in window) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        co.unobserve(en.target);
+        var el = en.target, target = parseFloat(el.dataset.count), t0 = performance.now(), dur = 1200;
+        (function step(t) {
+          var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = (target * e).toFixed(3);
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { el.textContent = "0.000"; co.observe(el); });
+  }
+
+  /* ---- Pipeline lights up step by step when visible ---- */
+  var pipe = document.getElementById("pipeline");
+  var steps = pipe.querySelectorAll("li");
+  if (reduce || !("IntersectionObserver" in window)) {
+    steps.forEach(function (s) { s.classList.add("lit"); });
+  } else {
+    var po = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      po.disconnect();
+      steps.forEach(function (s, i) { setTimeout(function () { s.classList.add("lit"); }, 250 + i * 350); });
+    }, { threshold: 0.4 });
+    po.observe(pipe);
+  }
+
+  /* ---- Hero loop: a feature travels through the five gates ---- */
+  var names = ["spec", "feature", "gates", "log", "review"];
+  var cx = 200, cy = 200, R = 150, g = document.getElementById("gates");
+  var NS = "http://www.w3.org/2000/svg", gateEls = [];
+  names.forEach(function (n, i) {
+    var a = -Math.PI / 2 + i * (2 * Math.PI / 5);
+    var x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    var grp = document.createElementNS(NS, "g"); grp.setAttribute("class", "gate");
+    var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 13);
+    var tk = document.createElementNS(NS, "text"); tk.setAttribute("class", "tick"); tk.setAttribute("x", x); tk.setAttribute("y", y + 4.5); tk.setAttribute("text-anchor", "middle"); tk.textContent = "✓";
+    var lx = cx + (R + 34) * Math.cos(a), ly = cy + (R + 34) * Math.sin(a) + 4;
+    var lb = document.createElementNS(NS, "text"); lb.setAttribute("class", "lbl"); lb.setAttribute("x", lx); lb.setAttribute("y", ly);
+    lb.setAttribute("text-anchor", Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end"));
+    lb.textContent = n;
+    grp.appendChild(c); grp.appendChild(tk); grp.appendChild(lb); g.appendChild(grp); gateEls.push(grp);
+  });
+
+  var pulse = document.getElementById("pulse"), trail = document.getElementById("trail"), countEl = document.getElementById("loopCount");
+  function pt(frac) { var a = -Math.PI / 2 + frac * 2 * Math.PI; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; }
+  function arc(frac) {
+    if (frac <= 0.0005) return "";
+    var s = pt(0), e = pt(Math.min(frac, 0.9999)), large = frac > 0.5 ? 1 : 0;
+    return "M" + s[0] + " " + s[1] + " A" + R + " " + R + " 0 " + large + " 1 " + e[0] + " " + e[1];
+  }
+
+  if (reduce) {
+    gateEls.forEach(function (el) { el.classList.add("on"); });
+    trail.setAttribute("d", arc(0.9999)); pulse.style.display = "none";
+  } else {
+    var LOOP = 7000, feature = 1, t0 = performance.now(), lastFeature = 1;
+    (function frame(t) {
+      var el = t - t0, cycle = Math.floor(el / LOOP), frac = (el % LOOP) / LOOP;
+      feature = (cycle % 7) + 1;
+      if (feature !== lastFeature) { lastFeature = feature; }
+      countEl.textContent = "F-0" + feature;
+      var p = pt(frac); pulse.setAttribute("cx", p[0]); pulse.setAttribute("cy", p[1]);
+      trail.setAttribute("d", arc(frac));
+      gateEls.forEach(function (gEl, i) { gEl.classList.toggle("on", frac >= i / 5 + 0.002 || (i === 0 && frac > 0.002)); });
+      requestAnimationFrame(frame);
+    })(t0);
+  }
+
+  /* ---- Live CI status from the GitHub API (falls back silently) ---- */
+  var rows = Array.prototype.slice.call(document.querySelectorAll("[data-repo]"));
+  var KEY = "ci-cache-v1", TTL = 10 * 60 * 1000, cache = {};
+  try { cache = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function ago(iso) {
+    var d = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (d < 3600) return Math.max(1, Math.round(d / 60)) + "m ago";
+    if (d < 86400) return Math.round(d / 3600) + "h ago";
+    return Math.round(d / 86400) + "d ago";
+  }
+  function fetchRun(repo, branch) {
+    var hit = cache[repo];
+    if (hit && Date.now() - hit.t < TTL) return Promise.resolve(hit.run);
+    return fetch("https://api.github.com/repos/maideps/" + repo + "/actions/runs?status=completed&per_page=1&branch=" + encodeURIComponent(branch), { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var w = j.workflow_runs && j.workflow_runs[0];
+        var run = w ? { conclusion: w.conclusion, at: w.updated_at, url: w.html_url } : null;
+        cache[repo] = { t: Date.now(), run: run }; return run;
+      });
+  }
+  var hudDot = document.getElementById("hudDot"), hudCi = document.getElementById("hudCi");
+  Promise.all(rows.map(function (row) {
+    var ci = row.querySelector(".ci"), dot = ci.querySelector(".dot"), txt = ci.querySelector(".ci-t");
+    return fetchRun(row.dataset.repo, row.dataset.branch || "main").then(function (run) {
+      if (!run) { ci.style.display = "none"; return null; }
+      var ok = run.conclusion === "success";
+      dot.classList.add(ok ? "ok" : "bad");
+      txt.textContent = (ok ? "CI passing · " : "CI " + run.conclusion + " · ") + ago(run.at);
+      return ok;
+    }).catch(function () { ci.style.display = "none"; return null; });
+  })).then(function (res) {
+    try { sessionStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) {}
+    var known = res.filter(function (r) { return r !== null; });
+    if (!known.length) { hudCi.textContent = "Every change tested"; return; }
+    var pass = known.filter(Boolean).length;
+    hudDot.classList.add(pass === known.length ? "ok" : "bad");
+    hudCi.textContent = pass + "/" + known.length + " repos · gates green";
+    if (pass !== known.length) hudCi.textContent = pass + "/" + known.length + " repos passing CI";
+  });
+})();
 </script>
 </body>
 </html>
