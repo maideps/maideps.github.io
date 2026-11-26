@@ -235,6 +235,8 @@
     .gates li span { flex: 1; }
     .stack { font: 400 13px/1.7 var(--mono); color: var(--faint); margin: 0 0 18px; }
     .more { font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+    .links-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
+    .links-row .act { font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
     @media (max-width: 900px) {
       .projects { gap: 72px; }
       .proj { grid-template-columns: 1fr; gap: 24px; }
@@ -422,10 +424,10 @@
       <div class="projects">
         <article class="proj reveal" data-repo="ai-agentops" data-branch="main">
           <div>
-            <a class="proj-shot" href="images/ai-agentops-report.png" target="_blank" rel="noopener" aria-label="Open the ai-agentops screenshot full size">
+            <a class="proj-shot" href="https://maideps.github.io/ai-agentops/" aria-label="Open the ai-agentops live demo">
               <img src="images/ai-agentops-report.png" alt="ai-agentops replay demo: a cited report of the three largest quarterly sales declines, each finding tagged with the sales records and policy passages it cites" loading="lazy" width="2560" height="1600" />
               <span class="tagline">Agentic platform · MCP</span>
-              <span class="zoom">Open full size ↗</span>
+              <span class="zoom">Open live demo ↗</span>
             </a>
             <div class="proj-meta"><span>F-01 · <b>ai-agentops</b></span><span>Nov 2026 –</span></div>
           </div>
@@ -439,7 +441,7 @@
             </div>
             <ul class="gates" aria-label="CI gates"><li><span>lint · types · tests</span></li><li><span>integration (PostgreSQL + pgvector)</span></li><li><span>replay UI end-to-end</span></li><li><span>architecture rules</span></li></ul>
             <p class="stack">FastAPI · LangGraph · MCP · LiteLLM · PostgreSQL + pgvector · OpenTelemetry · Next.js</p>
-            <a class="more" href="https://github.com/maideps/ai-agentops">View repository →</a>
+            <div class="links-row"><a class="act go" href="https://maideps.github.io/ai-agentops/">Live demo ↗</a><a class="more" href="https://github.com/maideps/ai-agentops">View repository →</a></div>
           </div>
         </article>
 
